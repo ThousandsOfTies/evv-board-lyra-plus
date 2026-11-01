@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "board": "lyra-plus",
+  "os": "Luckfox Buildroot SPI NAND image / Linux 6.1.84",
+  "architecture": "armv7l",
+  "abi": "gnueabihf",
+  "libc": "glibc",
+  "identity": {"architecture": "armv7l", "model": "Luckfox Lyra Plus"},
+  "toolchain": {
+    "sdk_env": "RK3506_SDK_ROOT",
+    "buildroot_output": "buildroot/output/rockchip_rk3506_luckfox",
+    "host_directory": "host",
+    "sysroot": "arm-buildroot-linux-gnueabihf/sysroot",
+    "triple": "arm-buildroot-linux-gnueabihf",
+    "cmake": "toolchains/rk3506-buildroot.cmake",
+    "sdk_defconfig": "luckfox_lyra_plus_buildroot_spinand_defconfig"
+  },
+  "startup": {"init": "busybox", "manager": "gar-target", "application_root": "/opt/gar/apps"},
+  "kernel": {
+    "release": "6.1.84", "source_directory": "kernel",
+    "defconfig": "rk3506_luckfox_defconfig",
+    "module_builder": "scripts/build-kernel-modules.sh"
+  },
+  "gpio": [{
+    "device": "/dev/gpiochip0", "lines": [2, 3, 8, 9, 10],
+    "line_pins": {"2": 20, "3": 19, "8": 12, "9": 11, "10": 10},
+    "voltage_v": 3.3
+  }],
+  "spi": [{
+    "device": "/dev/spidev0.0", "bus": 0, "chip_select": 0,
+    "modes": [0], "max_speed_hz": 24000000,
+    "pins": {"mosi": 15, "miso": 16, "sclk": 14, "cs": 17},
+    "routing": {"mosi": 6, "miso": 5, "sclk": 7, "cs": 4},
+    "iomux_functions": {"sclk": 82, "mosi": 83, "miso": 84, "cs": 85}
+  }],
+  "network": [{"resource": "network0", "connector": "RJ45", "kind": "ethernet"}],
+  "preparation": {"kind": "rk3506-spi-modules", "script": "scripts/prepare-spi.sh"},
+  "verification": {
+    "date": "2026-11-01",
+    "scope": "Conservative subset migrated from the existing Lyra Plus Product. No new physical-board qualification. SPI 24 MHz is the existing overlay ceiling, not a board-wide electrical maximum. This is not a Lyra Zero W profile.",
+    "sources": [
+      "https://wiki.luckfox.com/Luckfox-Lyra/Luckfox-Lyra-Plus/",
+      "https://wiki.luckfox.com/Luckfox-Lyra/Luckfox-Lyra-Plus/SPI/"
+    ]
+  }
+}

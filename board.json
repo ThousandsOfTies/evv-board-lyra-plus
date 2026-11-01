@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "id": "lyra-plus",
+  "name": "Luckfox Lyra Plus",
+  "soc": "Rockchip RK3506G2",
+  "target_id": "luckfox-rk3506",
+  "profiles": {"buildroot-spinand": "profiles/buildroot-spinand.json"},
+  "documentation": "README.md"
+}
