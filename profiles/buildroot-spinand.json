@@ -9,6 +9,7 @@
   "toolchain": {
     "sdk_env": "RK3506_SDK_ROOT",
     "buildroot_output": "buildroot/output/rockchip_rk3506_luckfox",
+    "buildroot_defconfig": "rockchip_rk3506_luckfox_defconfig",
     "host_directory": "host",
     "sysroot": "arm-buildroot-linux-gnueabihf/sysroot",
     "triple": "arm-buildroot-linux-gnueabihf",
