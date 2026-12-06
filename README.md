@@ -16,6 +16,10 @@ are not distributed here. Local SDK location belongs to Product-local config.
 - `scripts/prepare-spi.sh`: deployed runtime helper, with a generated
   `profile.env` beside it. Checks board identity, configures the selected SPI
   route and caller-selected GPIO offsets, then loads matching SPI modules.
+- `board_io.h` and `linux.cpp` provide GPIO, monotonic time and log output
+  for C++17 Products. Link `linux.cpp` with a toolchain that provides the
+  Linux GPIO character-device API v2 headers. Callers supply the GPIO chip and
+  line offsets. GPIO reads and writes use physical levels.
 - `tests/`: offline board contract checks, independent of any Product.
 
 Products retain application behavior, peripherals, GPIO roles, runtime dependency
