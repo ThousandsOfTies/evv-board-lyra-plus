@@ -1,7 +1,7 @@
-# gar-board-lyra-plus
+# evv-board-lyra-plus
 
 Reusable **Luckfox Lyra Plus (RK3506G2)** board component for GAR Products.
-This is separate from `gar-board-lyra-zero-w`: header routing and boot images
+This is separate from `evv-board-lyra-zero-w`: header routing and boot images
 must not be interchanged.
 
 `board.json` selects `profiles/buildroot-spinand.json`. The profile describes
