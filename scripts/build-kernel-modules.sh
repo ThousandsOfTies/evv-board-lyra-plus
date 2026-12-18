@@ -53,7 +53,7 @@ elif command -v gcc >/dev/null 2>&1; then
 else
   # GAR's WSL bootstrap can provide an unprivileged, extracted Ubuntu compiler
   # here when the base WSL distribution intentionally omits build-essential.
-  host_root="${GAR_HOST_TOOL_ROOT:-${HOME}/.cache/gar-host-gcc/root}"
+  host_root="${EVV_HOST_TOOL_ROOT:-${HOME}/.cache/gar-host-gcc/root}"
   host_gcc="${host_root}/usr/bin/x86_64-linux-gnu-gcc-13"
   if [[ ! -x "${host_gcc}" ]]; then
     cat >&2 <<'EOF'
